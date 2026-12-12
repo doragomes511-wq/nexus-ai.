@@ -1,284 +1,288 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#10b981">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="NEXUS AI">
-    <link id="pwa-manifest-link" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22NEXUS%20AI%20%E2%80%94%20Intelig%C3%AAncia%20Artificial%20Avan%C3%A7ada%22%2C%22short_name%22%3A%22NEXUS%20AI%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0f17%22%2C%22theme_color%22%3A%22%2310b981%22%2C%22lang%22%3A%22pt-BR%22%7D">
-    <title>NEXUS AI — Inteligência Artificial Avançada</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
-                    }
-                }
-            }
-        }
-    </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+<!DOCTYPE html>  <html lang="pt-BR" class="dark">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">  
+    <meta name="theme-color" content="#10b981">  
+    <meta name="apple-mobile-web-app-capable" content="yes">  
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">  
+    <meta name="apple-mobile-web-app-title" content="NEXUS AI">  
+    <link rel="manifest" href="./manifest.json">  
+    <title>NEXUS AI — Inteligência Artificial Avançada</title>  
+    <script src="https://cdn.tailwindcss.com"></script>  
+    <script>  
+        tailwind.config = {  
+            darkMode: 'class',  
+            theme: {  
+                extend: {  
+                    fontFamily: {  
+                        sans: ['Inter', 'sans-serif'],  
+                        mono: ['JetBrains Mono', 'monospace']  
+                    }  
+                }  
+            }  
+        };  
+    </script>  
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">  
+    <style>  
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }  
+        body { font-family: 'Inter', sans-serif; margin: 0; padding: 0; }  ::-webkit-scrollbar { width: 6px; height: 6px; }  
+    ::-webkit-scrollbar-track { background: transparent; }  
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 99px; }  
+    ::-webkit-scrollbar-thumb:hover { background: rgba(16, 185, 129, 0.6); }  
 
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 99px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(16, 185, 129, 0.6); }
+    .prose-msg p { margin-bottom: 0.75rem; line-height: 1.65; }  
+    .prose-msg p:last-child { margin-bottom: 0; }  
+    .prose-msg ul, .prose-msg ol { margin-left: 1.25rem; margin-bottom: 0.75rem; list-style-type: disc; }  
+    .prose-msg ol { list-style-type: decimal; }  
+    .prose-msg li { margin-bottom: 0.25rem; }  
+    .prose-msg strong { font-weight: 700; }  
+    .prose-msg code:not(pre code) {  
+        background: rgba(16, 185, 129, 0.15);  
+        color: #10b981;  
+        padding: 0.12rem 0.38rem;  
+        border-radius: 6px;  
+        font-family: 'JetBrains Mono', monospace;  
+        font-size: 0.85em;  
+    }  
+    .code-block-wrapper {  
+        background: #0d1117;  
+        border: 1px solid #30363d;  
+        border-radius: 12px;  
+        margin: 0.75rem 0;  
+        overflow: hidden;  
+    }  
+    .code-block-header {  
+        background: #161b22;  
+        padding: 0.45rem 0.85rem;  
+        display: flex;  
+        justify-content: space-between;  
+        align-items: center;  
+        font-size: 0.75rem;  
+        color: #8b949e;  
+        border-bottom: 1px solid #30363d;  
+    }  
+    .code-block-wrapper pre {  
+        margin: 0;  
+        padding: 0.9rem;  
+        overflow-x: auto;  
+        color: #e6edf3;  
+        font-family: 'JetBrains Mono', monospace;  
+        font-size: 0.82rem;  
+        line-height: 1.5;  
+    }  
+    @keyframes pulseDot {  
+        0%, 100% { opacity: 0.3; transform: scale(0.85); }  
+        50% { opacity: 1; transform: scale(1.15); }  
+    }  
+    .typing-dot { animation: pulseDot 1.2s infinite ease-in-out; }  
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }  
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }  
+</style>
 
-        .prose-msg p { margin-bottom: 0.75rem; line-height: 1.65; }
-        .prose-msg p:last-child { margin-bottom: 0; }
-        .prose-msg ul, .prose-msg ol { margin-left: 1.25rem; margin-bottom: 0.75rem; list-style-type: disc; }
-        .prose-msg ol { list-style-type: decimal; }
-        .prose-msg li { margin-bottom: 0.25rem; }
-        .prose-msg strong { font-weight: 700; }
-        .prose-msg code:not(pre code) {
-            background: rgba(16, 185, 129, 0.15);
-            color: #10b981;
-            padding: 0.12rem 0.38rem;
-            border-radius: 6px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85em;
-        }
-        .code-block-wrapper {
-            background: #0d1117;
-            border: 1px solid #30363d;
-            border-radius: 12px;
-            margin: 0.75rem 0;
-            overflow: hidden;
-        }
-        .code-block-header {
-            background: #161b22;
-            padding: 0.45rem 0.85rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.75rem;
-            color: #8b949e;
-            border-bottom: 1px solid #30363d;
-        }
-        .code-block-wrapper pre {
-            margin: 0;
-            padding: 0.9rem;
-            overflow-x: auto;
-            color: #e6edf3;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.82rem;
-            line-height: 1.5;
-        }
-        @keyframes pulseDot {
-            0%, 100% { opacity: 0.3; transform: scale(0.85); }
-            50% { opacity: 1; transform: scale(1.15); }
-        }
-        .typing-dot { animation: pulseDot 1.2s infinite ease-in-out; }
-        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-    </style>
-</head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 h-screen flex flex-col overflow-hidden transition-colors duration-200">
+</head>  
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0b0f17] dark:text-slate-100 h-screen flex flex-col overflow-hidden transition-colors duration-200">  <!-- NOTIFICAÇÕES TOAST -->  
+<div id="toast-container" class="fixed top-16 right-4 z-[150] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>  
 
-    <!-- TOAST NOTIFICATIONS -->
-    <div id="toast-container" class="fixed top-16 right-4 z-[150] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+<!-- TELA DE AUTENTICAÇÃO -->  
+<div id="auth-screen" class="hidden fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">  
+    <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl">  
+        <div class="flex items-center justify-center gap-3 mb-5">  
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-2xl shadow-lg shadow-emerald-500/25">  
+                ✦  
+            </div>  
+            <div>  
+                <h1 class="text-2xl font-extrabold tracking-tight text-white">NEXUS <span class="text-emerald-400">AI</span></h1>  
+                <p class="text-[11px] text-slate-400 uppercase tracking-widest font-semibold">Inteligência Artificial Avançada</p>  
+            </div>  
+        </div>  
 
-    <!-- AUTHENTICATION GATE -->
-    <div id="auth-screen" class="hidden fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
-            <div class="flex items-center justify-center gap-3 mb-5">
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-2xl shadow-lg shadow-emerald-500/25">
-                    ✦
-                </div>
-                <div>
-                    <h1 class="text-2xl font-extrabold tracking-tight text-white">NEXUS <span class="text-emerald-400">AI</span></h1>
-                    <p class="text-[11px] text-slate-400 uppercase tracking-widest font-semibold">Inteligência Artificial Avançada</p>
-                </div>
-            </div>
+        <div class="flex bg-slate-950 p-1 rounded-xl mb-5 border border-slate-800">  
+            <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">Entrar</button>  
+            <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Criar Conta Grátis</button>  
+        </div>  
 
-            <div class="flex bg-slate-950 p-1 rounded-xl mb-5 border border-slate-800">
-                <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 py-2 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition">Entrar</button>
-                <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Criar Conta Grátis</button>
-            </div>
+        <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">  
+            <div>  
+                <label class="text-xs font-semibold text-slate-300 block mb-1">E-mail ou Chave de Dono</label>  
+                <input id="login-email" type="text" required placeholder="seu@email.com ou chave de dono" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">  
+            </div>  
+            <div>  
+                <label class="text-xs font-semibold text-slate-300 block mb-1">Senha</label>  
+                <input id="login-pass" type="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">  
+            </div>  
+            <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold py-3 rounded-xl text-sm shadow-lg transition">  
+                Acessar NEXUS AI  
+            </button>  
+            <div class="text-center pt-2 space-y-1.5">  
+                <button type="button" onclick="quickDemoLogin()" class="block w-full text-xs text-emerald-400 hover:underline font-semibold">  
+                    ⚡ Entrar com Conta Demonstração (15 min grátis + 50 Coins)  
+                </button>  
+                <button type="button" onclick="openOwnerActivationPrompt()" class="block w-full text-xs text-amber-400 hover:underline font-bold">  
+                    👑 Entrar / Ativar Modo Dono (Tempo Ilimitado ∞)  
+                </button>  
+            </div>  
+        </form>  
 
-            <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
-                <div>
-                    <label class="text-xs font-semibold text-slate-300 block mb-1">E-mail ou Chave de Dono</label>
-                    <input id="login-email" type="text" required placeholder="seu@email.com ou DONO-NEXUS-2027" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                </div>
-                <div>
-                    <label class="text-xs font-semibold text-slate-300 block mb-1">Senha</label>
-                    <input id="login-pass" type="password" required placeholder="••••••••" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                </div>
-                <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold py-3 rounded-xl text-sm shadow-lg transition">
-                    Acessar NEXUS AI
-                </button>
-                <div class="text-center pt-2 space-y-1.5">
-                    <button type="button" onclick="quickDemoLogin()" class="block w-full text-xs text-emerald-400 hover:underline font-semibold">
-                        ⚡ Entrar com Conta Demonstração (15 min grátis + 50 Coins)
-                    </button>
-                    <button type="button" onclick="openOwnerActivationPrompt()" class="block w-full text-xs text-amber-400 hover:underline font-bold">
-                        👑 Entrar / Ativar Modo Dono (Tempo Ilimitado ∞)
-                    </button>
-                </div>
-            </form>
+        <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-3.5">  
+            <div>  
+                <label class="text-xs font-semibold text-slate-300 block mb-1">Nome Completo</label>  
+                <input id="reg-name" type="text" required placeholder="Ex: João Silva" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">  
+            </div>  
+            <div>  
+                <label class="text-xs font-semibold text-slate-300 block mb-1">E-mail</label>  
+                <input id="reg-email" type="email" required placeholder="joao@email.com" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">  
+            </div>  
+            <div>  
+                <label class="text-xs font-semibold text-slate-300 block mb-1">Criar Senha</label>  
+                <input id="reg-pass" type="password" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">  
+            </div>  
+            <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 text-xs text-emerald-300">  
+                🎁 Bônus de Boas-Vindas: <strong>15 minutos gratuitos</strong> + <strong>50 Nexus Coins</strong>!  
+            </div>  
+            <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold py-3 rounded-xl text-sm shadow-lg transition">  
+                Criar Conta e Começar  
+            </button>  
+        </form>  
+    </div>  
+</div>  
 
-            <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-3.5">
-                <div>
-                    <label class="text-xs font-semibold text-slate-300 block mb-1">Nome Completo</label>
-                    <input id="reg-name" type="text" required placeholder="Ex: João Silva" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                </div>
-                <div>
-                    <label class="text-xs font-semibold text-slate-300 block mb-1">E-mail</label>
-                    <input id="reg-email" type="email" required placeholder="joao@email.com" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                </div>
-                <div>
-                    <label class="text-xs font-semibold text-slate-300 block mb-1">Criar Senha</label>
-                    <input id="reg-pass" type="password" required minlength="4" placeholder="Mínimo 4 caracteres" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-500 rounded-xl px-3.5 py-2.5 text-sm text-white outline-none">
-                </div>
-                <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 text-xs text-emerald-300">
-                    🎁 Bônus de Boas-Vindas: <strong>15 minutos gratuitos</strong> + <strong>50 Nexus Coins</strong>!
-                </div>
-                <button type="submit" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold py-3 rounded-xl text-sm shadow-lg transition">
-                    Criar Conta e Começar
-                </button>
-            </form>
-        </div>
-    </div>
+<!-- ESTRUTURA PRINCIPAL DO APLICATIVO -->  
+<div id="app-shell" class="flex-1 flex h-full overflow-hidden">  
 
-    <!-- MAIN APPLICATION SHELL -->
-    <div id="app-shell" class="flex-1 flex h-full overflow-hidden">
+    <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="hidden fixed inset-0 z-30 bg-black/60 backdrop-blur-xs lg:hidden"></div>  
 
-        <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="hidden fixed inset-0 z-30 bg-black/60 backdrop-blur-xs lg:hidden"></div>
+    <!-- BARRA LATERAL ESQUERDA -->  
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-white dark:bg-[#111622] border-r border-slate-200 dark:border-slate-800/90 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">  
+        <div class="p-3.5 border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between gap-2">  
+            <button onclick="createNewConversation()" class="flex-1 flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-xl shadow-sm transition">  
+                <span class="text-base leading-none">+</span> Nova Conversa  
+            </button>  
+            <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>  
+        </div>  
 
-        <!-- LEFT SIDEBAR -->
-        <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-40 w-72 bg-white dark:bg-[#111622] border-r border-slate-200 dark:border-slate-800/90 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200 ease-out">
-            <div class="p-3.5 border-b border-slate-200 dark:border-slate-800/80 flex items-center justify-between gap-2">
-                <button onclick="createNewConversation()" class="flex-1 flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2.5 px-3 rounded-xl shadow-sm transition">
-                    <span class="text-base leading-none">+</span> Nova Conversa
-                </button>
-                <button onclick="toggleSidebar(false)" class="lg:hidden p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500">✕</button>
-            </div>
+        <div class="flex-1 overflow-y-auto p-2.5 space-y-1" id="conversation-list"></div>  
 
-            <div class="flex-1 overflow-y-auto p-2.5 space-y-1" id="conversation-list"></div>
+        <div class="p-3 border-t border-slate-200 dark:border-slate-800/80 space-y-1.5 text-xs">  
+            <button onclick="openMemoriesModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/80 font-semibold transition">  
+                <span class="flex items-center gap-2">🧠 Memória Inteligente</span>  
+                <span id="sidebar-mem-count" class="bg-emerald-500/20 text-emerald-500 font-bold px-2 py-0.5 rounded-full text-[11px]">0</span>  
+            </button>  
+            <button onclick="openStoreModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/80 font-semibold transition">  
+                <span class="flex items-center gap-2">💎 Loja & Pagamento PIX</span>  
+                <span class="text-amber-500 font-bold text-[11px]">PIX</span>  
+            </button>  
+            <button onclick="openAdminGate()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-rose-500/10 text-rose-500 dark:text-rose-400 font-semibold transition">  
+                <span class="flex items-center gap-2">🛡️ Painel Administrativo</span>  
+                <span class="text-[10px] border border-rose-500/40 px-1.5 py-0.5 rounded">ADMIN</span>  
+            </button>  
 
-            <div class="p-3 border-t border-slate-200 dark:border-slate-800/80 space-y-1.5 text-xs">
-                <button onclick="openMemoriesModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/80 font-semibold transition">
-                    <span class="flex items-center gap-2">🧠 Memória Inteligente</span>
-                    <span id="sidebar-mem-count" class="bg-emerald-500/20 text-emerald-500 font-bold px-2 py-0.5 rounded-full text-[11px]">0</span>
-                </button>
-                <button onclick="openStoreModal()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800/80 font-semibold transition">
-                    <span class="flex items-center gap-2">💎 Loja & Pagamento PIX</span>
-                    <span class="text-amber-500 font-bold text-[11px]">PIX</span>
-                </button>
-                <button onclick="openAdminGate()" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-rose-500/10 text-rose-500 dark:text-rose-400 font-semibold transition">
-                    <span class="flex items-center gap-2">🛡️ Painel Administrativo</span>
-                    <span class="text-[10px] border border-rose-500/40 px-1.5 py-0.5 rounded">ADMIN</span>
-                </button>
+            <div class="pt-2 mt-1 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between px-2">  
+                <div class="truncate">  
+                    <div class="flex items-center gap-1.5 truncate">  
+                        <span id="sidebar-user-name" class="font-bold text-xs truncate">Usuário</span>  
+                        <span id="sidebar-owner-badge" class="hidden text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 shrink-0">👑 DONO</span>  
+                    </div>  
+                    <div id="sidebar-user-email" class="text-[10px] text-slate-400 truncate">email@nexus.ai</div>  
+                </div>  
+                <div class="flex items-center gap-1 shrink-0">  
+                    <button onclick="openOwnerActivationPrompt()" class="text-[11px] text-amber-400 hover:text-amber-300 font-bold px-1.5 py-1 rounded-lg" title="Chave / Modo Dono">👑</button>  
+                    <button onclick="logoutUser()" class="text-[11px] text-slate-400 hover:text-rose-400 font-semibold px-2 py-1 rounded-lg" title="Sair da Conta">Sair</button>  
+                </div>  
+            </div>  
+        </div>  
+    </aside>  
 
-                <div class="pt-2 mt-1 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between px-2">
-                    <div class="truncate">
-                        <div class="flex items-center gap-1.5 truncate">
-                            <span id="sidebar-user-name" class="font-bold text-xs truncate">Usuário</span>
-                            <span id="sidebar-owner-badge" class="hidden text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 shrink-0">👑 DONO</span>
-                        </div>
-                        <div id="sidebar-user-email" class="text-[10px] text-slate-400 truncate">email@nexus.ai</div>
-                    </div>
-                    <div class="flex items-center gap-1 shrink-0">
-                        <button onclick="openOwnerActivationPrompt()" class="text-[11px] text-amber-400 hover:text-amber-300 font-bold px-1.5 py-1 rounded-lg" title="Chave / Modo Dono">👑</button>
-                        <button onclick="logoutUser()" class="text-[11px] text-slate-400 hover:text-rose-400 font-semibold px-2 py-1 rounded-lg" title="Sair da Conta">Sair</button>
-                    </div>
-                </div>
-            </div>
-        </aside>
+    <!-- ÁREA PRINCIPAL DE TRABALHO -->  
+    <div class="flex-1 flex flex-col min-w-0 h-full relative">  
 
-        <!-- MAIN WORKSPACE -->
-        <div class="flex-1 flex flex-col min-w-0 h-full relative">
+        <!-- CABEÇALHO SUPERIOR -->  
+        <header class="h-14 border-b border-slate-200 dark:border-slate-800/90 bg-white/80 dark:bg-[#0b0f17]/90 backdrop-blur-md px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0 z-20">  
+            <div class="flex items-center gap-2.5 min-w-0">  
+                <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-lg">☰</button>  
+                <div class="flex items-center gap-2">  
+                    <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-sm">✦</span>  
+                    <span class="font-extrabold text-sm sm:text-base tracking-tight">NEXUS <span class="text-emerald-500">AI</span></span>  
+                </div>  
 
-            <!-- TOP HEADER BAR -->
-            <header class="h-14 border-b border-slate-200 dark:border-slate-800/90 bg-white/80 dark:bg-[#0b0f17]/90 backdrop-blur-md px-3 sm:px-5 flex items-center justify-between gap-2 shrink-0 z-20">
-                <div class="flex items-center gap-2.5 min-w-0">
-                    <button onclick="toggleSidebar(true)" class="lg:hidden p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-lg">☰</button>
-                    <div class="flex items-center gap-2">
-                        <span class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-sm">✦</span>
-                        <span class="font-extrabold text-sm sm:text-base tracking-tight">NEXUS <span class="text-emerald-500">AI</span></span>
-                    </div>
+                <select id="select-personality" onchange="updateAISettings()" class="hidden sm:block ml-2 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-semibold outline-none">  
+                    <option value="amigavel">😊 Amigável & Inteligente</option>  
+                    <option value="professor">🎓 Professor Didático</option>  
+                    <option value="programador">💻 Programador Sênior</option>  
+                    <option value="criativo">🎨 Criativo & Roteirista</option>  
+                </select>  
 
-                    <select id="select-personality" onchange="updateAISettings()" class="hidden sm:block ml-2 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-semibold outline-none">
-                        <option value="amigavel">😊 Amigável & Inteligente</option>
-                        <option value="professor">🎓 Professor Didático</option>
-                        <option value="programador">💻 Programador Sênior</option>
-                        <option value="criativo">🎨 Criativo & Roteirista</option>
-                    </select>
+                <select id="select-detail" onchange="updateAISettings()" class="hidden md:block bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-semibold outline-none">  
+                    <option value="detalhado">📑 Explicação Detalhada</option>  
+                    <option value="simples">⚡ Explicação Simples</option>  
+                </select>  
+            </div>  
 
-                    <select id="select-detail" onchange="updateAISettings()" class="hidden md:block bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5 text-xs font-semibold outline-none">
-                        <option value="detalhado">📑 Explicação Detalhada</option>
-                        <option value="simples">⚡ Explicação Simples</option>
-                    </select>
-                </div>
+            <!-- Controles Direitos: Cronômetro, Moedas, Voz, Tema e Exportar -->  
+            <div class="flex items-center gap-1.5 sm:gap-2.5">  
+                <button onclick="openStoreModal()" id="timer-pill" class="flex items-center gap-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1.5 rounded-xl text-xs font-bold transition" title="Tempo de uso restante">  
+                    <span>⏱️</span>  
+                    <span id="header-timer" class="font-mono font-extrabold text-emerald-500">15:00</span>  
+                </button>  
 
-                <div class="flex items-center gap-1.5 sm:gap-2.5">
-                    <button onclick="openStoreModal()" id="timer-pill" class="flex items-center gap-1.5 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 px-2.5 py-1.5 rounded-xl text-xs font-bold transition" title="Tempo de uso restante">
-                        <span>⏱️</span>
-                        <span id="header-timer" class="font-mono font-extrabold text-emerald-500">15:00</span>
-                    </button>
+                <button onclick="openStoreModal()" class="flex items-center gap-1 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 px-2.5 py-1.5 rounded-xl text-xs font-bold transition" title="Saldo de Nexus Coins">  
+                    <span>🪙</span>  
+                    <span id="header-coins" class="font-mono font-extrabold text-amber-500">50</span>  
+                </button>  
 
-                    <button onclick="openStoreModal()" class="flex items-center gap-1 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 px-2.5 py-1.5 rounded-xl text-xs font-bold transition" title="Saldo de Nexus Coins">
-                        <span>🪙</span>
-                        <span id="header-coins" class="font-mono font-extrabold text-amber-500">50</span>
-                    </button>
+                <button id="btn-voice-toggle" onclick="toggleVoiceAutoRead()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold" title="Leitura por Voz (TTS)">  
+                    🔇  
+                </button>  
 
-                    <button id="btn-voice-toggle" onclick="toggleVoiceAutoRead()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold" title="Leitura por Voz (TTS)">
-                        🔇
-                    </button>
+                <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold" title="Alternar Tema Claro/Escuro">  
+                    🌓  
+                </button>  
 
-                    <button onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-bold" title="Alternar Tema Claro/Escuro">
-                        🌓
-                    </button>
-                </div>
-            </header>
+                <button onclick="openExportAppModal()" class="p-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-500 text-xs font-extrabold" title="Copiar ou Baixar Código da NEXUS AI">  
+                    📦  
+                </button>  
+            </div>  
+        </header>  
 
-            <!-- TIME EXPIRED LOCKOUT OVERLAY -->
-            <div id="time-expired-banner" class="hidden absolute inset-0 top-14 z-30 bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-4">
-                <div class="bg-slate-900 border border-rose-500/40 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl">
-                    <div class="w-16 h-16 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-3xl mx-auto mb-4">⏳</div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-2">Seu Tempo Gratuito Acabou</h2>
-                    <p class="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed">
-                        O cronômetro da sua conta chegou a <strong class="text-rose-400">00:00</strong>. Adquira mais tempo na Loja ou troque suas Nexus Coins.
-                    </p>
-                    <div class="space-y-2.5">
-                        <button onclick="openStoreModal()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold py-3.5 rounded-xl text-sm shadow-lg transition">
-                            💎 Abrir Loja de Tempo & PIX
-                        </button>
-                        <button onclick="redeemCoinsForTime()" class="w-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold py-3 rounded-xl text-xs transition">
-                            🪙 Trocar 20 Nexus Coins por +15 Minutos
-                        </button>
-                    </div>
-                </div>
-            </div>
+        <!-- BARRA COMPACTA MOBILE (PERSONALIDADE E DETALHE) -->  
+        <div class="sm:hidden flex items-center gap-2 px-3 py-1.5 border-b border-slate-200 dark:border-slate-800/80 bg-slate-50/90 dark:bg-[#0e131e] shrink-0">  
+            <select id="select-personality-mobile" onchange="syncMobileSelects('personality', this.value)" class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1 text-[11px] font-semibold outline-none">  
+                <option value="amigavel">😊 Amigável</option>  
+                <option value="professor">🎓 Professor</option>  
+                <option value="programador">💻 Programador</option>  
+                <option value="criativo">🎨 Criativo</option>  
+            </select>  
+            <select id="select-detail-mobile" onchange="syncMobileSelects('detail', this.value)" class="flex-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg px-2 py-1 text-[11px] font-semibold outline-none">  
+                <option value="detalhado">📑 Detalhado</option>  
+                <option value="simples">⚡ Simples</option>  
+            </select>  
+            <button onclick="exportCurrentConversation()" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-[11px] font-bold shrink-0" title="Exportar Chat">  
+                💾 Chat  
+            </button>  
+        </div>  
 
-            <!-- CHAT MESSAGES STREAM -->
-            <div id="chat-scroll-area" class="flex-1 overflow-y-auto px-3 sm:px-6 py-5">
-                <div id="chat-messages" class="max-w-3xl mx-auto space-y-5"></div>
-            </div>
+        <!-- AVISO DE TEMPO ESGOTADO -->  
+        <div id="time-expired-banner" class="hidden absolute inset-0 top-14 z-30 bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-4">  
+            <div class="bg-slate-900 border border-rose-500/40 rounded-3xl max-w-md w-full p-6 sm:p-8 text-center shadow-2xl">  
+                <div class="w-16 h-16 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center text-3xl mx-auto mb-4">⏳</div>  
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-2">Seu Tempo Gratuito Acabou</h2>  
+                <p class="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed">  
+                    O cronômetro da sua conta chegou a <strong class="text-rose-400">00:00</strong>. Adquira mais tempo na Loja ou troque suas Nexus Coins.  
+                </p>  
+                <div class="space-y-2.5">  
+                    <button onclick="openStoreModal()" class="w-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold py-3.5 rounded-xl text-sm shadow-lg transition">  
+                        💎 Abrir Loja de Tempo & PIX  
+                    </button>  
+                    <button onclick="redeemCoinsForTime()" class="w-full bg-slate-800 hover:bg-slate-700 text-amber-300 font-bold py-3 rounded-xl text-xs transition">  
+                        🪙 Trocar 20 Nexus Coins por +15 Minutos  
+                    </button>  
+                </div>  
+            </div>  
+        </div>  
 
-            <!-- INPUT COMPOSER AREA -->
-            <div class="border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0b0f17] px-3 sm:px-6 py-3 shrink-0">
-                <div class="max-w-3xl mx-auto">
-                    <div id="attachment-preview" class="hidden mb-2 flex items-center gap-2 bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-2 rounded-xl text-xs">
-                        <span id="attachment-badge" class="font-bold text-emerald-500">📎 Arquivo anexado</span>
-                        <span id="attachment-name" class="truncate flex-1 text-slate-500 dark:text-slate-300"></span>
-                        <button onclick="clearAttachment()" class="text-rose-500 font-bold px-2">✕</button>
-                    </div>
+        <!-- HISTÓRICO DE MENSAGENS DO CHAT -->  
+        <div id="chat-scroll-area" class="flex-1 overflow-y-auto px-3 sm:px-6 py-5">  
+            <div id="chat-messages" class="max-w-3xl mx-auto space-y-5"></div>  
+        </div>  
 
-                    <div class="flex flex-wrap items-center gap-1.5 mb-2">
-                        <button id="toggle-search-mode" onclick="toggleComposerMode('search')" class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 transition">
-                            🌐 Pesquisa Web: <span id="search-mode-label">Ativa</span>
-                        </button>
-                        <button id="toggle-image-mode" onclick="toggleComposerMode('image')" class="flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 transition">
-                            🎨 Criar Imagem IA
- 
+        <!-- CAMPO DE DIGITAÇÃO E CONTROLES -->  
+        <div class="border-t
