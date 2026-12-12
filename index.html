@@ -1,441 +1,377 @@
-```html
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#10b981">
-<title>NEXUS AI — Plataforma de criação</title>
+<title>NEXUS AI — Plataforma Completa de Criação</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = {
-    darkMode: 'class',
-    theme: {
-        extend: {
-            fontFamily: {
-                sans: ['Inter', 'system-ui', 'sans-serif']
-            }
-        }
-    }
+darkMode: 'class',
+theme: {
+extend: {
+fontFamily: {
+sans: ['Inter', 'system-ui', 'sans-serif']
+}
+}
+}
 };
 </script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-family:'Inter',system-ui,sans-serif}
+html,body{font-family:'Inter',system-ui,sans-serif;margin:0;padding:0;height:100%}
 button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #10b981;outline-offset:2px}
 .msg{max-width:min(88%,760px);white-space:pre-wrap;overflow-wrap:anywhere}
 #messages{scroll-behavior:smooth}
-.tool{border:1px solid #334155;background:#111827;border-radius:14px;padding:12px;text-align:left;transition:all .18s ease}
-.tool:hover{border-color:#10b981}
+.tool{border:1px solid #334155;background:#111827;border-radius:14px;padding:12px;text-align:left;transition:all .18s ease;cursor:pointer}
+.tool:hover{border-color:#10b981;background:#132033}
 .tool:active{transform:scale(.98)}
 </style>
 </head>
-<body class="bg-slate-950 text-slate-100 h-screen overflow-hidden">
-
-<!-- Tela de Entrada -->
+<body class="bg-slate-950 text-slate-100 h-screen overflow-hidden select-none sm:select-auto">
 <div id="auth" class="fixed inset-0 z-50 bg-slate-950 flex items-center justify-center p-4 overflow-y-auto">
- <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-6 shadow-2xl">
-  <div class="text-center mb-6">
-   <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 grid place-items-center text-3xl font-black shadow-lg">✦</div>
-   <h1 class="text-2xl font-black mt-3">NEXUS <span class="text-emerald-400">AI</span></h1>
-   <p class="text-slate-400 text-sm">Sua central de inteligência e criação</p>
-  </div>
-
-  <div class="grid grid-cols-2 gap-2 mb-4">
-   <button id="loginTab" type="button" class="rounded-xl bg-emerald-500 text-slate-950 p-2 font-bold">Entrar</button>
-   <button id="registerTab" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 p-2 font-semibold">Criar conta</button>
-  </div>
-
-  <form id="authForm" class="space-y-3">
-   <input id="name" class="hidden w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Seu nome">
-   <input id="email" type="email" required class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Seu e-mail">
-   <input id="password" type="password" required class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm" placeholder="Senha">
-   <button id="authSubmit" type="submit" class="w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 p-3 font-extrabold transition">Entrar</button>
-  </form>
-
-  <div class="text-center text-xs text-slate-500 my-3">ou</div>
-
-  <button id="googleBtn" type="button" class="w-full rounded-xl border border-slate-700 hover:border-slate-500 p-3 mb-2 text-sm font-semibold transition">🌐 Continuar com Google</button>
-  <button id="guestBtn" type="button" class="w-full rounded-xl bg-slate-800 hover:bg-slate-700 p-3 text-sm font-semibold transition">👤 Entrar como convidado</button>
-
-  <p id="authStatus" class="text-xs text-amber-300 mt-3 text-center">Login por e-mail e Google podem usar backend configurado ou acesso local/convidado.</p>
- </div>
+<div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-3xl p-6 shadow-2xl">
+<div class="text-center mb-6">
+<div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 grid place-items-center text-3xl font-black shadow-lg">✦</div>
+<h1 class="text-2xl font-black mt-3">NEXUS <span class="text-emerald-400">AI</span></h1>
+<p class="text-slate-400 text-sm">Sua central de inteligência e criação</p>
 </div>
-
-<!-- Estrutura Principal -->
-<div class="h-full flex">
- <aside id="sidebar" class="hidden md:flex w-72 shrink-0 flex-col bg-slate-900 border-r border-slate-800 p-3">
-  <button id="newChat" type="button" class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold p-3 transition">＋ Nova conversa</button>
-
-  <div class="mt-4 text-xs uppercase tracking-widest text-slate-500">Ferramentas</div>
-  <div class="grid grid-cols-2 gap-2 mt-2">
-   <button type="button" class="tool" data-tool="game">🎮 Criar jogo</button>
-   <button type="button" class="tool" data-tool="ai">🤖 Criar IA</button>
-   <button type="button" class="tool" data-tool="app">📱 Criar aplicativo</button>
-   <button type="button" class="tool" data-tool="image">🎨 Criar imagem</button>
-  </div>
-
-  <div class="mt-5 text-xs uppercase tracking-widest text-slate-500">Conversas</div>
-  <div id="history" class="mt-2 space-y-1 overflow-auto flex-1 text-xs"></div>
-
-  <div class="border-t border-slate-800 pt-3 text-sm flex items-center justify-between gap-2">
-   <div id="userLabel" class="truncate text-slate-300 font-semibold">Convidado</div>
-   <button id="logout" type="button" class="text-rose-400 hover:text-rose-300 font-semibold shrink-0">Sair</button>
-  </div>
- </aside>
-
- <main class="min-w-0 flex-1 flex flex-col">
-  <header class="h-14 shrink-0 border-b border-slate-800 flex items-center justify-between px-3 sm:px-5 bg-slate-950/90">
-   <div class="flex items-center gap-2">
-    <button id="mobileMenu" type="button" class="md:hidden p-2 rounded-lg bg-slate-900 border border-slate-800">☰</button>
-    <span class="font-black">NEXUS <span class="text-emerald-400">AI</span></span>
-    <span class="text-xs text-slate-500 hidden sm:inline">• Studio multimodal</span>
-   </div>
-   <div class="flex gap-2">
-    <button id="voiceRead" type="button" data-enabled="false" class="text-xs bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-2 font-semibold transition">🔇 Ler respostas</button>
-    <button id="clearChat" type="button" class="text-xs bg-slate-800 hover:bg-slate-700 rounded-lg px-3 py-2 font-semibold transition">Limpar</button>
-   </div>
-  </header>
-
-  <section id="messages" class="flex-1 overflow-y-auto p-3 sm:p-6 space-y-4">
-   <div class="max-w-3xl mx-auto mt-8 text-center">
-    <div class="text-4xl">✦</div>
-    <h2 class="text-2xl font-extrabold mt-3">O que vamos criar hoje?</h2>
-    <p class="text-slate-400 mt-2 text-sm">Converse, envie arquivos ou abra o NEXUS Studio.</p>
-   </div>
-  </section>
-
-  <div class="border-t border-slate-800 p-3 sm:p-4 bg-slate-950/90">
-   <div id="attachments" class="max-w-4xl mx-auto text-xs text-emerald-300 mb-2 flex flex-wrap gap-2 items-center"></div>
-   <div class="max-w-4xl mx-auto bg-slate-900 border border-slate-700 focus-within:border-emerald-500 rounded-2xl p-2 transition">
-    <textarea id="prompt" rows="2" class="w-full bg-transparent resize-none outline-none p-2 text-sm" placeholder="Digite sua mensagem ou descreva o que deseja criar... (Enter envia, Shift+Enter quebra linha)"></textarea>
-    <div class="flex items-center justify-between gap-2 flex-wrap px-1 pb-1">
-     <div class="flex gap-1.5 flex-wrap">
-      <label class="cursor-pointer rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-semibold transition">
-       📎 Arquivos
-       <input id="fileInput" type="file" multiple accept="image/*,video/*,.pdf,.txt,.doc,.docx,.js,.html,.css,.py,.json,.md" class="hidden">
-      </label>
-      <button id="cameraBtn" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-semibold transition">📷 Foto</button>
-      <button id="micBtn" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-semibold transition">🎙️ Voz</button>
-      <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden">
-     </div>
-     <button id="sendBtn" type="button" class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-5 py-2 text-sm transition">Enviar ↑</button>
-    </div>
-   </div>
-   <p class="text-center text-[10px] text-slate-500 mt-2">A NEXUS pode cometer erros. Não envie senhas ou dados confidenciais.</p>
-  </div>
- </main>
+<div class="grid grid-cols-2 gap-2 mb-4">
+<button id="loginTab" type="button" class="rounded-xl bg-emerald-500 text-slate-950 p-2 font-bold transition">Entrar</button>
+<button id="registerTab" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 p-2 font-semibold transition">Criar conta</button>
 </div>
-
-<!-- NEXUS STUDIO -->
+<form id="authForm" class="space-y-3">
+<input id="name" type="text" class="hidden w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm outline-none focus:border-emerald-500" placeholder="Seu nome">
+<input id="email" type="email" required class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm outline-none focus:border-emerald-500" placeholder="Seu e-mail">
+<input id="password" type="password" required class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm outline-none focus:border-emerald-500" placeholder="Senha">
+<button id="authSubmit" type="submit" class="w-full rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 p-3 font-extrabold transition">Entrar</button>
+</form>
+<div class="text-center text-xs text-slate-500 my-3">ou</div>
+<button id="googleBtn" type="button" class="w-full rounded-xl border border-slate-700 hover:border-slate-500 p-3 mb-2 text-sm font-semibold transition">🌐 Continuar com Google</button>
+<button id="guestBtn" type="button" class="w-full rounded-xl bg-slate-800 hover:bg-slate-700 p-3 text-sm font-semibold transition">👤 Entrar como convidado</button>
+<p id="authStatus" class="text-xs text-amber-300 mt-3 text-center">Acesso disponível por conta local, Google ou modo convidado.</p>
+</div>
+</div>
+<div class="h-full flex relative">
+<aside id="sidebar" class="hidden md:flex w-72 shrink-0 flex-col bg-slate-900 border-r border-slate-800 p-3 z-30">
+<button id="newChat" type="button" class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold p-3 transition">＋ Nova conversa</button>
+<div class="mt-4 text-xs uppercase tracking-widest text-slate-500">Ferramentas</div>
+<div class="grid grid-cols-2 gap-2 mt-2">
+<button type="button" class="tool text-xs font-bold" data-tool="game">🎮 Criar jogo</button>
+<button type="button" class="tool text-xs font-bold" data-tool="ai">🤖 Criar IA</button>
+<button type="button" class="tool text-xs font-bold" data-tool="app">📱 Criar app</button>
+<button type="button" class="tool text-xs font-bold" data-tool="image">🎨 Criar imagem</button>
+</div>
+<div class="mt-5 text-xs uppercase tracking-widest text-slate-500">Conversas salvas</div>
+<div id="history" class="mt-2 space-y-1.5 overflow-y-auto flex-1 pr-1"></div>
+<div class="border-t border-slate-800 pt-3 mt-2 text-sm flex items-center justify-between gap-2">
+<div id="userLabel" class="truncate text-slate-300 font-semibold">Convidado</div>
+<button id="logout" type="button" class="text-rose-400 hover:text-rose-300 font-semibold shrink-0">Sair</button>
+</div>
+</aside>
+<main class="min-w-0 flex-1 flex flex-col">
+<header class="h-14 shrink-0 border-b border-slate-800 flex items-center justify-between px-3 sm:px-5 bg-slate-950/90 gap-2">
+<div class="flex items-center gap-2 min-w-0">
+<button id="mobileMenu" type="button" class="md:hidden p-2 rounded-lg bg-slate-900 border border-slate-800 text-sm">☰</button>
+<span class="font-black truncate">NEXUS <span class="text-emerald-400">AI</span></span>
+<span class="text-xs text-slate-500 hidden sm:inline truncate">• Studio multimodal</span>
+</div>
+<div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+<button id="openStudioTop" type="button" class="text-xs bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 rounded-lg px-2.5 sm:px-3 py-2 font-bold transition">✦ Studio</button>
+<button id="openSettings" type="button" class="text-xs bg-slate-800 hover:bg-slate-700 rounded-lg px-2.5 sm:px-3 py-2 font-semibold transition">⚙️ Config</button>
+<button id="voiceRead" type="button" data-enabled="false" class="text-xs bg-slate-800 hover:bg-slate-700 rounded-lg px-2.5 sm:px-3 py-2 font-semibold transition">🔇 Voz</button>
+<button id="clearChat" type="button" class="text-xs bg-slate-800 hover:bg-slate-700 rounded-lg px-2.5 sm:px-3 py-2 font-semibold transition">Limpar</button>
+</div>
+</header>
+<section id="messages" class="flex-1 overflow-y-auto p-3 sm:p-6 space-y-4">
+<div class="max-w-3xl mx-auto mt-8 text-center">
+<div class="text-4xl">✦</div>
+<h2 class="text-2xl font-extrabold mt-3">O que vamos criar hoje?</h2>
+<p class="text-slate-400 mt-2 text-sm">Converse, envie arquivos, use voz ou abra o NEXUS Studio.</p>
+</div>
+</section>
+<div class="border-t border-slate-800 p-3 sm:p-4 bg-slate-950/90">
+<div id="attachments" class="max-w-4xl mx-auto text-xs text-emerald-300 mb-2 flex flex-wrap gap-2 items-center"></div>
+<div class="max-w-4xl mx-auto bg-slate-900 border border-slate-700 focus-within:border-emerald-500 rounded-2xl p-2 transition">
+<textarea id="prompt" rows="2" class="w-full bg-transparent resize-none outline-none p-2 text-sm text-slate-100" placeholder="Digite sua mensagem ou descreva o que deseja criar... (Enter envia, Shift+Enter quebra linha)"></textarea>
+<div class="flex items-center justify-between gap-2 flex-wrap px-1 pb-1">
+<div class="flex gap-1.5 flex-wrap">
+<label class="cursor-pointer rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-semibold transition">
+📎 Arquivos
+<input id="fileInput" type="file" multiple accept="image/*,video/*,.pdf,.txt,.doc,.docx,.js,.html,.css,.py,.json,.md" class="hidden">
+</label>
+<button id="cameraBtn" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-semibold transition">📷 Foto</button>
+<button id="micBtn" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-semibold transition">🎙️ Voz</button>
+<input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden">
+</div>
+<button id="sendBtn" type="button" class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-5 py-2 text-sm transition">Enviar ↑</button>
+</div>
+</div>
+<p class="text-center text-[10px] text-slate-500 mt-2">A NEXUS pode cometer erros. Não envie senhas ou dados confidenciais.</p>
+</div>
+</main>
+</div>
 <div id="studio" class="hidden fixed inset-0 z-40 bg-slate-950/95 p-4 overflow-y-auto">
- <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-700 rounded-2xl p-4 sm:p-6 mt-6">
-  <div class="flex justify-between items-center">
-   <h2 class="text-xl font-black">NEXUS STUDIO</h2>
-   <button id="closeStudio" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-bold">Fechar ✕</button>
-  </div>
-  <p class="text-slate-400 text-sm mt-1">Descreva seu projeto. A NEXUS organizará a criação e exibirá uma prévia interativa.</p>
-
-  <div class="grid sm:grid-cols-3 gap-2 my-4">
-   <button type="button" class="tool studioType" data-type="game">🎮 Criar jogo</button>
-   <button type="button" class="tool studioType" data-type="ai">🤖 Criar uma IA</button>
-   <button type="button" class="tool studioType" data-type="app">📱 Criar aplicativo/site</button>
-  </div>
-
-  <label for="studioPrompt" class="text-xs text-slate-400 font-semibold">Descreva sua ideia</label>
-  <textarea id="studioPrompt" rows="5" class="w-full mt-1 rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm outline-none focus:border-emerald-500" placeholder="Ex.: Crie um RPG 2D com exploração, missões e inventário..."></textarea>
-
-  <div class="flex gap-2 mt-3 flex-wrap">
-   <button id="buildProject" type="button" class="flex-1 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold p-3 text-sm transition">Desenvolver projeto</button>
-   <button id="studioToChat" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-3 text-sm font-semibold transition">Enviar ao chat</button>
-  </div>
-
-  <div id="studioStatus" class="text-sm text-slate-400 mt-3"></div>
-
-  <div id="studioPreviewBox" class="hidden mt-4 border border-slate-800 rounded-2xl bg-slate-950 p-3 space-y-2">
-   <div class="flex items-center justify-between gap-2 flex-wrap">
-    <span id="studioPreviewTitle" class="text-xs font-bold text-emerald-400">Prévia do Projeto</span>
-    <div class="flex gap-2">
-     <button id="copyStudioCode" type="button" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg font-semibold">Copiar código</button>
-     <button id="downloadStudioCode" type="button" class="text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-1.5 rounded-lg font-bold">Baixar .html</button>
-    </div>
-   </div>
-   <iframe id="studioFrame" title="Prévia do Projeto" class="w-full h-72 rounded-xl border border-slate-800 bg-slate-950"></iframe>
-  </div>
- </div>
+<div class="max-w-3xl mx-auto bg-slate-900 border border-slate-700 rounded-2xl p-4 sm:p-6 mt-4 mb-8">
+<div class="flex justify-between items-center">
+<h2 class="text-xl font-black">NEXUS STUDIO</h2>
+<button id="closeStudio" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-2 text-xs font-bold">Fechar ✕</button>
 </div>
-
+<p class="text-slate-400 text-sm mt-1">Escolha uma categoria, descreva sua ideia e gere uma prévia interativa.</p>
+<div class="grid sm:grid-cols-3 gap-2 my-4">
+<button type="button" class="tool studioType text-xs font-bold" data-type="game">🎮 Criar jogo</button>
+<button type="button" class="tool studioType text-xs font-bold" data-type="ai">🤖 Criar uma IA</button>
+<button type="button" class="tool studioType text-xs font-bold" data-type="app">📱 Criar aplicativo/site</button>
+</div>
+<label for="studioPrompt" class="text-xs text-slate-400 font-semibold">Descreva sua ideia</label>
+<textarea id="studioPrompt" rows="4" class="w-full mt-1 rounded-xl bg-slate-950 border border-slate-700 p-3 text-sm outline-none focus:border-emerald-500" placeholder="Ex.: Crie um jogo 2D com coleta de itens, pontuação e controle por toque ou teclado..."></textarea>
+<div class="flex gap-2 mt-3 flex-wrap">
+<button id="buildProject" type="button" class="flex-1 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold p-3 text-sm transition">Desenvolver projeto</button>
+<button id="studioToChat" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-3 text-sm font-semibold transition">Enviar ao chat</button>
+</div>
+<div id="studioStatus" class="text-sm text-slate-400 mt-3"></div>
+<div id="studioPreviewBox" class="hidden mt-4 border border-slate-800 rounded-2xl bg-slate-950 p-3 space-y-2">
+<div class="flex items-center justify-between gap-2 flex-wrap">
+<span id="studioPreviewTitle" class="text-xs font-bold text-emerald-400">Prévia do Projeto</span>
+<div class="flex gap-2">
+<button id="copyStudioCode" type="button" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded-lg font-semibold">Copiar código</button>
+<button id="downloadStudioCode" type="button" class="text-xs bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-3 py-1.5 rounded-lg font-bold">Baixar .html</button>
+</div>
+</div>
+<iframe id="studioFrame" title="Prévia do Projeto" class="w-full h-72 rounded-xl border border-slate-800 bg-slate-950"></iframe>
+</div>
+</div>
+</div>
+<div id="settingsModal" class="hidden fixed inset-0 z-50 bg-slate-950/90 flex items-center justify-center p-4 overflow-y-auto">
+<div class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl p-5 sm:p-6 space-y-4">
+<div class="flex items-center justify-between border-b border-slate-800 pb-3">
+<h3 class="text-lg font-black">⚙️ Configurações da NEXUS AI</h3>
+<button id="closeSettings" type="button" class="rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-xs font-bold">Fechar ✕</button>
+</div>
+<div class="space-y-1.5">
+<label for="cfgPersona" class="text-xs font-bold text-slate-300">Estilo / Personalidade da IA</label>
+<select id="cfgPersona" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2.5 text-sm outline-none focus:border-emerald-500">
+<option value="Assistente direto, claro e prático em português do Brasil.">Equilibrado e direto</option>
+<option value="Professor paciente e didático que explica passo a passo com exemplos simples.">Professor didático</option>
+<option value="Engenheiro de software objetivo, focado em código limpo, arquitetura e soluções práticas.">Programador / Técnico</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label for="cfgApiBase" class="text-xs font-bold text-slate-300">URL do Backend (opcional)</label>
+<input id="cfgApiBase" type="url" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2.5 text-sm outline-none focus:border-emerald-500" placeholder="https://seu-backend.exemplo.com">
+<p class="text-[11px] text-slate-500">Deixe em branco para usar o modo local/direto ou informe a URL do seu servidor.</p>
+</div>
+<div class="space-y-1.5">
+<label for="cfgApiKey" class="text-xs font-bold text-slate-300">Chave de API Gemini (opcional no navegador)</label>
+<input id="cfgApiKey" type="password" class="w-full rounded-xl bg-slate-950 border border-slate-700 p-2.5 text-sm outline-none focus:border-emerald-500" placeholder="AIza...">
+</div>
+<div class="flex items-center justify-between pt-2 gap-2 flex-wrap">
+<button id="resetSettings" type="button" class="rounded-xl bg-slate-800 hover:bg-slate-700 px-4 py-2.5 text-xs font-bold">Restaurar padrão</button>
+<button id="saveSettings" type="button" class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 px-5 py-2.5 text-xs font-extrabold">Salvar configurações</button>
+</div>
+</div>
+</div>
 <script>
-/*
-  CONFIGURAÇÃO:
-  - Se API_BASE estiver vazio, o chat e o NEXUS Studio utilizam diretamente a API Gemini no ambiente.
-  - Se você tiver um backend próprio, defina API_BASE (ex.: "https://seu-backend.example.com").
-*/
-const API_BASE = "";
-const GEMINI_API_KEY = "";
-
+const DEFAULT_SETTINGS = {
+persona: "Assistente direto, claro e prático em português do Brasil.",
+apiBase: "",
+apiKey: ""
+};
 let authMode = "login";
 let user = null;
 let files = [];
 let selectedTool = "game";
 let activeConversation = [];
+let savedSessions = [];
+let activeSessionId = null;
 let generatedProjectHtml = "";
 let activeRecognition = null;
-
+let settings = loadSettings();
 const $ = id => document.getElementById(id);
-
-function showNotice(msg, isError = false) {
-    const el = $("attachments");
-    if (!el) return;
-    const badge = document.createElement("div");
-    badge.className = isError
-        ? "w-full rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-200 px-3 py-2 text-xs"
-        : "w-full rounded-xl bg-slate-900 border border-slate-700 text-emerald-300 px-3 py-2 text-xs";
-    badge.textContent = msg;
-    el.appendChild(badge);
-    setTimeout(() => {
-        try { badge.remove(); } catch (_) {}
-    }, 4500);
-}
-
-const api = async (path, options = {}) => {
-    if (!API_BASE) throw new Error("Backend não configurado.");
-    const res = await fetch(API_BASE + path, { credentials: "include", ...options });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `Erro HTTP ${res.status}`);
-    return data;
+function loadSettings() {
+try {
+const parsed = JSON.parse(localStorage.getItem("nexus_settings_v1") || "{}");
+return {
+persona: typeof parsed.persona === "string" && parsed.persona.trim() ? parsed.persona : DEFAULT_SETTINGS.persona,
+apiBase: typeof parsed.apiBase === "string" ? parsed.apiBase.trim() : "",
+apiKey: typeof parsed.apiKey === "string" ? parsed.apiKey.trim() : ""
 };
-
+} catch (_) {
+return { ...DEFAULT_SETTINGS };
+}
+}
+function persistSettings() {
+try {
+localStorage.setItem("nexus_settings_v1", JSON.stringify(settings));
+} catch (_) {}
+}
+function showNotice(msg, isError = false) {
+const el = $("attachments");
+if (!el) return;
+const badge = document.createElement("div");
+badge.className = isError
+? "w-full rounded-xl bg-rose-950/70 border border-rose-500/40 text-rose-200 px-3 py-2 text-xs"
+: "w-full rounded-xl bg-slate-900 border border-slate-700 text-emerald-300 px-3 py-2 text-xs";
+badge.textContent = msg;
+el.appendChild(badge);
+setTimeout(() => {
+try { badge.remove(); } catch (_) {}
+}, 4500);
+}
+const api = async (path, options = {}) => {
+const baseUrl = settings.apiBase.replace(//+$/, "");
+if (!baseUrl) throw new Error("URL do backend não configurada.");
+const res = await fetch(baseUrl + path, { credentials: "include", ...options });
+const data = await res.json().catch(() => ({}));
+if (!res.ok) throw new Error(data.error || Erro HTTP ${res.status});
+return data;
+};
 async function callGeminiText(promptText, historyList = []) {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-    const contents = [];
-    for (const item of historyList.slice(-10)) {
-        if (!item || !item.content) continue;
-        contents.push({
-            role: item.role === "assistant" ? "model" : "user",
-            parts: [{ text: String(item.content) }]
-        });
-    }
-    contents.push({
-        role: "user",
-        parts: [{ text: String(promptText) }]
-    });
-
-    const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            contents,
-            systemInstruction: {
-                parts: [{ text: "Você é a NEXUS AI, uma assistente inteligente, clara e útil em português do Brasil. Ajude com dúvidas, programação, explicações, ideias, jogos, IAs e aplicativos." }]
-            }
-        })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-        throw new Error(data?.error?.message || `Falha na requisição (HTTP ${res.status}).`);
-    }
-    const reply = data?.candidates?.[0]?.content?.parts
-        ?.map(p => (typeof p?.text === "string" ? p.text : ""))
-        .join("")
-        .trim();
-    if (!reply) throw new Error("A IA não retornou conteúdo.");
-    return reply;
+const key = (settings.apiKey || "").trim();
+if (!key) {
+return Recebi sua mensagem: "${promptText}".\n\nPara conectar respostas de IA externas, abra ⚙️ Config e informe a URL do seu backend ou sua chave de API.;
 }
-
+const endpoint = https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(key)};
+const contents = [];
+for (const item of historyList.slice(-10)) {
+if (!item || !item.content) continue;
+contents.push({
+role: item.role === "assistant" ? "model" : "user",
+parts: [{ text: String(item.content) }]
+});
+}
+contents.push({
+role: "user",
+parts: [{ text: String(promptText) }]
+});
+const res = await fetch(endpoint, {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({
+contents,
+systemInstruction: {
+parts: [{ text: Você é a NEXUS AI. ${settings.persona} }]
+}
+})
+});
+const data = await res.json().catch(() => ({}));
+if (!res.ok) {
+throw new Error(data?.error?.message || Falha na requisição (HTTP ${res.status}).);
+}
+const reply = data?.candidates?.[0]?.content?.parts
+?.map(p => (typeof p?.text === "string" ? p.text : ""))
+.join("")
+.trim();
+if (!reply) throw new Error("A IA não retornou conteúdo.");
+return reply;
+}
 function setAuthMode(mode) {
-    authMode = mode;
-    $("name").classList.toggle("hidden", mode === "login");
-    $("loginTab").className = mode === "login"
-        ? "rounded-xl bg-emerald-500 text-slate-950 p-2 font-bold"
-        : "rounded-xl bg-slate-800 hover:bg-slate-700 p-2 font-semibold";
-    $("registerTab").className = mode === "register"
-        ? "rounded-xl bg-emerald-500 text-slate-950 p-2 font-bold"
-        : "rounded-xl bg-slate-800 hover:bg-slate-700 p-2 font-semibold";
-    $("authSubmit").textContent = mode === "login" ? "Entrar" : "Criar conta";
-    $("name").required = mode === "register";
+authMode = mode;
+$("name").classList.toggle("hidden", mode === "login");
+$("loginTab").className = mode === "login"
+? "rounded-xl bg-emerald-500 text-slate-950 p-2 font-bold transition"
+: "rounded-xl bg-slate-800 hover:bg-slate-700 p-2 font-semibold transition";
+$("registerTab").className = mode === "register"
+? "rounded-xl bg-emerald-500 text-slate-950 p-2 font-bold transition"
+: "rounded-xl bg-slate-800 hover:bg-slate-700 p-2 font-semibold transition";
+$("authSubmit").textContent = mode === "login" ? "Entrar" : "Criar conta";
+$("name").required = mode === "register";
 }
-
 $("loginTab").onclick = () => setAuthMode("login");
 $("registerTab").onclick = () => setAuthMode("register");
-
 $("authForm").onsubmit = async e => {
-    e.preventDefault();
-    const emailVal = $("email").value.trim();
-    const nameVal = $("name").value.trim();
-    const passVal = $("password").value;
-
-    if (API_BASE) {
-        $("authStatus").textContent = "Conectando...";
-        try {
-            const data = await api(authMode === "login" ? "/api/auth/login" : "/api/auth/register", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email: emailVal, password: passVal, name: nameVal })
-            });
-            enterApp(data.user || { name: nameVal || emailVal.split("@")[0], email: emailVal });
-            return;
-        } catch (err) {
-            $("authStatus").textContent = err.message;
-            return;
-        }
-    }
-
-    const displayName = nameVal || emailVal.split("@")[0] || "Usuário";
-    enterApp({ name: displayName, email: emailVal, local: true });
+e.preventDefault();
+const emailVal = $("email").value.trim();
+const nameVal = $("name").value.trim();
+const passVal = $("password").value;
+if (settings.apiBase) {
+$("authStatus").textContent = "Conectando...";
+try {
+const data = await api(authMode === "login" ? "/api/auth/login" : "/api/auth/register", {
+method: "POST",
+headers: { "Content-Type": "application/json" },
+body: JSON.stringify({ email: emailVal, password: passVal, name: nameVal })
+});
+enterApp(data.user || { name: nameVal || emailVal.split("@")[0], email: emailVal });
+return;
+} catch (err) {
+$("authStatus").textContent = err.message;
+return;
+}
+}
+const displayName = nameVal || emailVal.split("@")[0] || "Usuário";
+enterApp({ name: displayName, email: emailVal, local: true });
 };
-
 $("googleBtn").onclick = async () => {
-    if (API_BASE) {
-        try {
-            const d = await api("/api/auth/google");
-            if (d.url) location.href = d.url;
-            else throw new Error("O servidor não retornou o endereço de autenticação.");
-        } catch (e) {
-            $("authStatus").textContent = e.message;
-        }
-        return;
-    }
-    enterApp({ name: "Usuário Google", email: "conta.google@local.app", local: true });
+if (settings.apiBase) {
+try {
+const d = await api("/api/auth/google");
+if (d.url) location.href = d.url;
+else throw new Error("O servidor não retornou o endereço de autenticação.");
+} catch (e) {
+$("authStatus").textContent = e.message;
+}
+return;
+}
+enterApp({ name: "Usuário Google", email: "conta.google@local.app", local: true });
 };
-
 $("guestBtn").onclick = () => enterApp({ name: "Convidado", email: "Modo convidado", guest: true });
-
 function enterApp(u) {
-    user = u;
-    $("auth").classList.add("hidden");
-    $("userLabel").textContent = u.name || u.email || "Usuário";
-    saveHistory();
+user = u;
+$("auth").classList.add("hidden");
+$("userLabel").textContent = u.name || u.email || "Usuário";
+if (!activeSessionId) {
+activeSessionId = "conv_" + Date.now().toString(36);
 }
-
+saveHistory();
+}
 $("logout").onclick = async () => {
-    try {
-        if (API_BASE && !user?.guest && !user?.local) {
-            await api("/api/auth/logout", { method: "POST" });
-        }
-    } catch (_) {}
-    user = null;
-    $("auth").classList.remove("hidden");
-};
-
-function newChat() {
-    activeConversation = [];
-    $("messages").innerHTML = "";
-    addMessage("assistant", "Nova conversa iniciada. Como posso ajudar?");
-    saveHistory();
+try {
+if (settings.apiBase && !user?.guest && !user?.local) {
+await api("/api/auth/logout", { method: "POST" });
 }
-
+} catch (_) {}
+user = null;
+$("auth").classList.remove("hidden");
+};
+function renderSessionsList() {
+const box = $("history");
+if (!box) return;
+box.innerHTML = "";
+if (!savedSessions.length) {
+box.innerHTML = <div class="text-slate-500 text-xs px-2 py-1">Nenhuma conversa salva ainda.</div>;
+return;
+}
+savedSessions.forEach(sess => {
+const btn = document.createElement("button");
+btn.type = "button";
+const isCurrent = sess.id === activeSessionId;
+btn.className = isCurrent
+? "w-full text-left px-2.5 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-semibold truncate text-xs"
+: "w-full text-left px-2.5 py-2 rounded-xl bg-slate-950/60 hover:bg-slate-800 text-slate-300 truncate text-xs transition";
+btn.textContent = sess.title || "Conversa";
+btn.onclick = () => {
+activeSessionId = sess.id;
+activeConversation = Array.isArray(sess.messages) ? [...sess.messages] : [];
+$("messages").innerHTML = "";
+activeConversation.forEach(renderSaved);
+renderSessionsList();
+if (window.innerWidth < 768) $("sidebar").classList.add("hidden");
+};
+box.appendChild(btn);
+});
+}
+function newChat() {
+activeSessionId = "conv_" + Date.now().toString(36);
+activeConversation = [];
+$("messages").innerHTML = "";
+addMessage("assistant", "Nova conversa iniciada. Como posso ajudar?");
+saveHistory();
+}
 $("newChat").onclick = newChat;
 $("clearChat").onclick = newChat;
-
 function addMessage(role, text) {
-    const wrap = document.createElement("div");
-    wrap.className = "max-w-4xl mx-auto flex " + (role === "user" ? "justify-end" : "justify-start");
-    const bubble = document.createElement("div");
-    bubble.className = "msg rounded-2xl p-3 text-sm " + (role === "user"
-        ? "bg-emerald-600 text-white"
-        : "bg-slate-900 border border-slate-800 text-slate-100");
-    bubble.textContent = text;
-    wrap.appendChild(bubble);
-    $("messages").appendChild(wrap);
-    $("messages").scrollTop = $("messages").scrollHeight;
-    activeConversation.push({ role, content: text });
-    saveHistory();
-}
-
-function saveHistory() {
-    try {
-        localStorage.setItem("nexus_history", JSON.stringify(activeConversation));
-    } catch (_) {}
-}
-
-function renderSaved(m) {
-    const w = document.createElement("div");
-    w.className = "max-w-4xl mx-auto flex " + (m.role === "user" ? "justify-end" : "justify-start");
-    const b = document.createElement("div");
-    b.className = "msg rounded-2xl p-3 text-sm " + (m.role === "user"
-        ? "bg-emerald-600 text-white"
-        : "bg-slate-900 border border-slate-800 text-slate-100");
-    b.textContent = m.content;
-    w.appendChild(b);
-    $("messages").appendChild(w);
-}
-
-async function sendMessage(extraPrompt = null) {
-    const text = (extraPrompt ?? $("prompt").value).trim();
-    if (!text && !files.length) return;
-
-    $("sendBtn").disabled = true;
-    $("sendBtn").textContent = "Enviando…";
-
-    const currentFiles = [...files];
-    const fileNames = currentFiles.map(f => f.name);
-    const outgoing = text || "Analise os arquivos anexados.";
-
-    addMessage("user", outgoing + (currentFiles.length ? `\n[${currentFiles.length} arquivo(s): ${fileNames.join(", ")}]` : ""));
-    if (extraPrompt === null) $("prompt").value = "";
-
-    files = [];
-    $("fileInput").value = "";
-    $("cameraInput").value = "";
-    renderFiles();
-
-    const pending = document.createElement("div");
-    pending.className = "max-w-4xl mx-auto text-xs text-emerald-300";
-    pending.textContent = "NEXUS está processando…";
-    $("messages").appendChild(pending);
-    $("messages").scrollTop = $("messages").scrollHeight;
-
-    try {
-        let answer = "";
-        if (API_BASE) {
-            const form = new FormData();
-            form.append("message", outgoing);
-            form.append("history", JSON.stringify(activeConversation.slice(-20)));
-            currentFiles.forEach(f => form.append("files", f));
-            const data = await api("/api/chat", { method: "POST", body: form });
-            answer = data.reply || data.message;
-        } else {
-            const fileSummary = currentFiles.length
-                ? `\nArquivos anexados: ${currentFiles.map(f => `${f.name} (${f.type || "arquivo"}, ${Math.max(1, Math.round(f.size / 1024))} KB)`).join("; ")}.`
-                : "";
-            answer = await callGeminiText(outgoing + fileSummary, activeConversation);
-        }
-
-        pending.remove();
-        if (!answer) throw new Error("O servidor não retornou uma resposta.");
-        addMessage("assistant", answer);
-
-        if ($("voiceRead").dataset.enabled === "true" && "speechSynthesis" in window) {
-            speechSynthesis.cancel();
-            speechSynthesis.speak(new SpeechSynthesisUtterance(answer));
-        }
-    } catch (err) {
-        pending.remove();
-        addMessage("assistant", "Não consegui enviar/processar sua mensagem: " + err.message);
-    } finally {
-        $("sendBtn").disabled = false;
-        $("sendBtn").textContent = "Enviar ↑";
-    }
-}
-
-$("sendBtn").onclick = () => sendMessage();
-$("prompt").addEventListener("keydown", e => {
-    if (e.key === "Enter" && !e.shiftKey) {
-        e.preventDefault();
-        sendMessage();
-    }
-});
-
-$("fileInput").onchange = e => {
-    files.push(...e.target.files);
-    renderFiles();
-};
-$("cameraInput").onchange = e => {
-    files.push(...e.target.files);
-    renderFiles();
-};
-$("cameraBtn").onclick = () => $("cameraInput").click();
-
-funct
+const wrap = document.createElement("div");
+wrap.className = "max-w-4xl mx-auto f
